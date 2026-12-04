@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeWeather — Typing Speed & Live Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ánh sáng nền trang trí -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <div class="app-wrapper">
+    <!-- Header + Widget Thời tiết -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo-badge">⚡</div>
+        <div>
+          <h1>TypeWeather</h1>
+          <p>Luyện gõ phím chuẩn xác & Thời tiết trực tiếp</p>
+        </div>
+      </div>
+
+      <div class="weather-card">
+        <div class="weather-main">
+          <span class="weather-icon" id="weatherIcon">⛅</span>
+          <div class="weather-text">
+            <span class="weather-temp" id="weatherTemp">--°C</span>
+            <span class="weather-city" id="weatherCity">Đang tải...</span>
+          </div>
+        </div>
+        <form class="weather-form" id="weatherForm">
+          <input type="text" id="cityInput" placeholder="Tìm thành phố..." />
+          <button type="submit" title="Xem thời tiết">→</button>
+        </form>
+      </div>
+    </header>
+
+    <!-- 4 thẻ thống kê -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Thời gian</span>
+        <span class="stat-value" id="timer">60s</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Tốc độ (WPM)</span>
+        <span class="stat-value accent" id="wpm">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Chính xác</span>
+        <span class="stat-value" id="accuracy">100%</span>
+      </div>
+      <div class="stat-card gold-card">
+        <span class="stat-label">Kỷ lục WPM</span>
+        <span class="stat-value gold" id="bestWpm">0</span>
+      </div>
+    </section>
+
+    <!-- Khung gõ phím chính -->
+    <main class="typing-card">
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="mode-pills" id="modePills">
+          <button class="pill active" data-mode="vi">Tiếng Việt</button>
+          <button class="pill" data-mode="en">Tiếng Anh</button>
+          <button class="pill" data-mode="code">Code Python</button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="icon-btn" id="themeBtn" type="button">☀️ Sáng</button>
+          <button class="icon-btn primary" id="restartBtn" type="button">↻ Làm mới</button>
+        </div>
+      </div>
+
+      <!-- Khung hiển thị từng từ -->
+      <div class="words-box" id="wordsBox"></div>
+
+      <!-- Ô gõ 1 dòng gọn gàng -->
+      <div class="input-row">
+        <input
+          type="text"
+          id="wordInput"
+          placeholder="Gõ từ đang tô sáng rồi bấm phím Space (Cách)..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <span class="hint-tag">Space ↵</span>
+      </div>
+    </main>
+
+    <!-- Bảng lịch sử -->
+    <section class="history-card">
+      <div class="history-header">
+        <h3>📊 Lịch sử 5 lần gõ gần nhất</h3>
+        <button class="clear-btn" id="clearHistoryBtn" type="button">Xóa lịch sử</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Chế độ</th>
+              <th>Tốc độ</th>
+              <th>Chính xác</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="4" class="empty-msg">Chưa có dữ liệu — hãy thử gõ 1 lượt nhé!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
